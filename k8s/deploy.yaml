@@ -17,6 +17,22 @@ spec:
     spec:
       containers:
       - image: nginx:1.28
-        name: nginx
-        resources: {}
+        name: nginx        
+        volumeMounts:
+        - name: config
+          mountPath: /etc/nginx/conf.d
+        # keep your other container settings here
+        readinessProbe:             # new
+          tcpSocket:
+            port: 80
+        resources:                  # new
+          requests:
+            cpu: 50m
+            memory: 32Mi
+          limits:
+            memory: 128Mi
+      volumes:
+      - name: config
+        configMap:
+          name: web-config
 status: {}
