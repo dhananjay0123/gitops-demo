@@ -1,0 +1,16 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: db-allow-app
+spec:
+  podSelector:            # protect these pods
+    matchLabels:
+      app: db
+  policyTypes: ["Ingress"]
+  ingress:
+  - from:                 # allow only these
+    - podSelector:
+        matchLabels:
+          app: app
+    ports:
+    - port: 6379
